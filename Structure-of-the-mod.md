@@ -1,0 +1,14 @@
+# Structure of the mod.
+## Loading
+DebugRenderers uses a minimal mod for [MinecraftForge](https://minecraftforge.net) to be loaded into the main game. This consists of a `mods.toml` in the `META-INF` folder, and a main class at [`DebugRenderers.java`](https://github.com/Geek202/DebugRenderers/blob/master/src/main/java/me/geek/tom/debugrenderers/DebugRenderers.java). This class contains an `@Mod` annotation that allows Forge to load and initialize the mod, and contains some simple code that displays a message on the loading screen of the game client, to tell users that the mod is active.
+## Mixins
+DebugRenderers also uses [Mixins](https://github.com/SpongePowered/Mixin/) to allow the mod to hook into the core Minecraft code and enable the packets. These Mixins are defined in the [`drenders.mixins.json`](https://github.com/Geek202/DebugRenderers/blob/master/src/main/resources/drenders.mixins.json) file, that contains a list of all Mixins to be loaded, and the Java package to locate them in ([me.geek.tom.debugrenderers.mixins.mixins](https://github.com/Geek202/DebugRenderers/tree/master/src/main/java/me/geek/tom/debugrenderers/mixins/mixins)). The Mixin configuration is loaded in the mod's [MixinConnector](https://github.com/Geek202/DebugRenderers/blob/master/src/main/java/me/geek/tom/debugrenderers/mixins/DebugRenderersMixinConnector.java), that is specified in the manifest of the mods JAR.
+### The mod's mixins
+The mixins used all have the same name structure of `Mixin<Class name>.java` in the package `me.geek.tom.debugrenderers.mixins.mixins`.
+|Mixin name|Use|Side|
+|--|--|--|
+|[`MixinDebugRenderer`](https://github.com/Geek202/DebugRenderers/blob/master/src/main/java/me/geek/tom/debugrenderers/mixins/mixins/MixinDebugRenderer.java)|  Hooks into Minecraft's base DebugRenderer class to call the sub-renderer's `#render` function.|Client-side only|
+|[`MixinDebugPacketSender`](https://github.com/Geek202/DebugRenderers/blob/master/src/main/java/me/geek/tom/debugrenderers/mixins/mixins/MixinDebugPacketSender.java)|Hooks into a utility class used by server code to send the debug packets. This class contains functions called by different areas of the codebase to notify it of different events. Unfortunately, most of the functions are empty, so this Mixin is used to re-implement these|Client + Dedicated server|
+## Utilities
+The mod also contains a class called [`PacketUtils`](https://github.com/Geek202/DebugRenderers/blob/master/src/main/java/me/geek/tom/debugrenderers/utils/PacketUtils.java) that defines some utility methods for working with more complex data structures in the packets, such as [Path information](https://github.com/Geek202/DebugRenderers/blob/master/src/main/java/me/geek/tom/debugrenderers/utils/PacketUtils.java#L31) and [Entity AI goals](https://github.com/Geek202/DebugRenderers/blob/master/src/main/java/me/geek/tom/debugrenderers/utils/PacketUtils.java#L96).
+
