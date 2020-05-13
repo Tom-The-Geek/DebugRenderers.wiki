@@ -1,7 +1,7 @@
 # Debug Renderers Overview
 ## How it works
 DebugRenderers uses [Mixins](https://github.com/SpongePowered/Mixin) to add hooks into the Minecraft core codebase to enable features such as the rendering and sending of debug information
-## How the debug utilities are implemented
+## How the debug utilities are implemented.
 Most of the Minecraft debug utilities are completely disabled on released builds of the game and can only be enabled with a modified server and client. On the client, most of the visual representations of the debug information are not rendered, but the code for handling the packets and tracking the data client-side are still implemented, while the calls to render them, and the informational packets are disabled.
 ## Basic networking overview
 The debug information is not sent using completely custom packets, they are simply sent on [Plugin](https://dinnerbone.com/blog/2012/01/13/minecraft-plugin-channels-messaging/) [Channels](https://dinnerbone.com/blog/2012/01/13/faq-about-plugin-channels/) (Those are two separate links). This allows a server sending the debug information to be compatible with clients that do not support it, or vise-versa. The list of the channels used is as follows
